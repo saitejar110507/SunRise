@@ -5,7 +5,8 @@ async function main() {
   const { method, rows: found } = await collect(process.env.SOURCE_URL || SOURCE);
   console.log(`Found ${found.length} notices via ${method}`);
   if (process.argv.includes("--dry")) return console.table(found);
-  const sql = postgres(process.env.DATABASE_URL!, { prepare: false });
+  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set. Add it to .env.local");
+  const sql = postgres(process.env.DATABASE_URL!, { prepare: false, ssl: /@(localhost|127\.0\.0\.1)/.test(process.env.DATABASE_URL!) ? false : "require" });
   for (const n of found)
     await sql`insert into notices ${sql(n)} on conflict (title) do update set
       status = case when (notices.notified, notices.exam_date, notices.closes, notices.doc_url)
