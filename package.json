@@ -1,11 +1,27 @@
+
 {
+  "name": "sunrise",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
   "dependencies": {
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "cheerio": "^1.2.0",
     "playwright": "^1.66.1",
     "postgres": "^4.4.0",
     "robots-parser": "^3.1.2"
   },
   "devDependencies": {
-    "tsx": "^4.23.16"
+    "tsx": "^4.23.16",
+    "typescript": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
   }
 }
